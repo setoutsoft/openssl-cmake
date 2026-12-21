@@ -60,16 +60,9 @@ set_target_properties(ssl PROPERTIES
     FOLDER "third-part/openssl"
 )
 
+# 单条规则覆盖 Debug/Release/RelWithDebInfo，与 third-part/zlib 的库安装方式一致。
 install(TARGETS ssl
-    CONFIGURATIONS Release
-    RUNTIME DESTINATION bin/Release
-    LIBRARY DESTINATION lib/Release
-    ARCHIVE DESTINATION lib/Release
-)
-
-install(TARGETS ssl
-    CONFIGURATIONS Debug
-    RUNTIME DESTINATION bin/Debug
-    LIBRARY DESTINATION lib/Debug
-    ARCHIVE DESTINATION lib/Debug
+    RUNTIME DESTINATION bin/$<CONFIG>
+    LIBRARY DESTINATION lib/$<CONFIG>
+    ARCHIVE DESTINATION lib/$<CONFIG>
 )

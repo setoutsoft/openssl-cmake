@@ -176,13 +176,14 @@ configure_file( ${PROJECT_BINARY_DIR}/opensslconf.h.cmake
 add_subdirectory(crypto)
 add_subdirectory(ssl)
 
-# 公有头装到 <prefix>/third-part/openssl/*.h，因此 include 根是 <prefix>/third-part：
-# openssl 的头永远带 openssl/ 这一层，消费方用 -I<prefix>/third-part 后
-# #include <openssl/ssl.h>。（注意别给 crypto/ssl 的 INTERFACE 加 INSTALL_INTERFACE：
+# 公有头装到 <prefix>/third-part/openssl/openssl/*.h，因此 include 根是
+# <prefix>/third-part/openssl：openssl 的头永远带 openssl/ 这一层，消费方用
+# -I<prefix>/third-part/openssl 后 #include <openssl/ssl.h>。
+# （注意别给 crypto/ssl 的 INTERFACE 加 INSTALL_INTERFACE：
 # third-part/CMakeLists.txt 会把 crypto 的 INTERFACE_INCLUDE_DIRECTORIES 直接塞进
 # OPENSSL_INCLUDE_DIR 交给 libcurl，未求值的 genex 会变成一条无效 -I。）
 file( GLOB PUBLIC_HEADERS "${PROJECT_BINARY_DIR}/include/openssl/*.h" )
-install( FILES ${PUBLIC_HEADERS} DESTINATION third-part/openssl )
+install( FILES ${PUBLIC_HEADERS} DESTINATION third-part/openssl/openssl )
 
 # Create alias targets for compatibility with find_package(OpenSSL)
 # This allows libcurl and other projects to use OpenSSL::SSL and OpenSSL::Crypto
